@@ -1,0 +1,334 @@
+[gd_scene format=3 uid="uid://72ebfkvv86ly"]
+
+[ext_resource type="Script" uid="uid://dafshvdf8tg7y" path="res://jogo/scenes/player/enaldinho.gd" id="1_mwpth"]
+[ext_resource type="Texture2D" uid="uid://sxblr7i3qq08" path="res://jogo/assets/characters/caracter_persona_asset.png" id="2_mwpth"]
+[ext_resource type="Texture2D" uid="uid://b8238c0t304fj" path="res://jogo/assets/characters/spritesheet_idle.png" id="3_ibvyw"]
+[ext_resource type="Texture2D" uid="uid://4ypqhgxgp64t" path="res://jogo/assets/characters/spritesheet_jump.png" id="4_idpto"]
+[ext_resource type="Texture2D" uid="uid://cb2ceoviwmpnv" path="res://jogo/assets/characters/spritesheet_run.png" id="5_nfddv"]
+
+[ext_resource type="AudioStream" path="res://jogo/assets/audio/pulo.wav" id="audio_pulo"]
+[ext_resource type="AudioStream" path="res://jogo/assets/audio/moeda.wav" id="audio_moeda"]
+[ext_resource type="AudioStream" path="res://jogo/assets/audio/vitoria.wav" id="audio_vitoria"]
+[ext_resource type="AudioStream" path="res://jogo/assets/audio/derrota.wav" id="audio_derrota"]
+[ext_resource type="AudioStream" path="res://jogo/assets/audio/ataque.wav" id="audio_ataque"]
+[ext_resource type="AudioStream" path="res://jogo/assets/audio/dano.wav" id="audio_dano"]
+[ext_resource type="AudioStream" path="res://jogo/assets/audio/passo.wav" id="audio_passo"]
+[ext_resource type="AudioStream" path="res://jogo/assets/audio/pouso.wav" id="audio_pouso"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7g80"]
+size = Vector2(30, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dwwx"]
+atlas = ExtResource("2_mwpth")
+region = Rect2(350, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyeag"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(0, 0, 377, 565)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38de2"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(377, 0, 377, 565)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lwrf"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(754, 0, 377, 565)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxbbr"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(1131, 0, 377, 565)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1t67x"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(1508, 0, 377, 565)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibvyw"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(754, 0, 377, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idpto"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(377, 0, 377, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfddv"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(0, 0, 377, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gpdv"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(0, 540, 377, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdcon"]
+atlas = ExtResource("4_idpto")
+region = Rect2(0, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87vnp"]
+atlas = ExtResource("4_idpto")
+region = Rect2(480, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_np880"]
+atlas = ExtResource("4_idpto")
+region = Rect2(960, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbuo3"]
+atlas = ExtResource("4_idpto")
+region = Rect2(1440, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjagm"]
+atlas = ExtResource("4_idpto")
+region = Rect2(960, 540, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3jfd"]
+atlas = ExtResource("4_idpto")
+region = Rect2(480, 540, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flxfu"]
+atlas = ExtResource("4_idpto")
+region = Rect2(0, 540, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5wc5"]
+atlas = ExtResource("4_idpto")
+region = Rect2(1440, 540, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6i6d"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(0, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbk7w"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(480, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnsum"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(960, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50x5v"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(1440, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fiho0"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(0, 540, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_133ki"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(480, 540, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd7h5"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(960, 540, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bd7i3"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(1440, 540, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sad7d"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(0, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ef0q5"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(480, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8n2a6"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(960, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66ide"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(0, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdq76"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(480, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nq2r"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(960, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uowqb"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(1440, 0, 480, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0cwi6"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(1440, 540, 480, 540)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_07lrq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dwwx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyeag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38de2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lwrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxbbr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1t67x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibvyw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idpto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfddv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gpdv")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdcon")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87vnp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_np880")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbuo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kjagm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3jfd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flxfu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5wc5")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6i6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbk7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lnsum")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50x5v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fiho0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_133ki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xd7h5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bd7i3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sad7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ef0q5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8n2a6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66ide")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdq76")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nq2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uowqb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0cwi6")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[node name="enaldinho" type="CharacterBody2D" unique_id=1618624970]
+script = ExtResource("1_mwpth")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1739121126]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_f7g80")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1673497710]
+position = Vector2(0, -38)
+scale = Vector2(0.14, 0.14)
+sprite_frames = SubResource("SpriteFrames_07lrq")
+animation = &"idle"
+frame_progress = 0.58225745
+
+[node name="SomPulo" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_pulo")
+volume_db = -8.0
+max_distance = 2200.0
+
+[node name="SomMoeda" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_moeda")
+volume_db = -8.0
+max_distance = 2200.0
+max_polyphony = 4
+
+[node name="SomVitoria" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_vitoria")
+volume_db = -8.0
+max_distance = 2200.0
+
+[node name="SomDerrota" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_derrota")
+volume_db = -8.0
+max_distance = 2200.0
+
+[node name="SomAtaque" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_ataque")
+volume_db = -9.0
+max_distance = 2200.0
+
+[node name="SomDano" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_dano")
+volume_db = -8.0
+max_distance = 2200.0
+
+[node name="SomPasso" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_passo")
+volume_db = -16.0
+max_distance = 2200.0
+
+[node name="SomPouso" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_pouso")
+volume_db = -12.0
+max_distance = 2200.0

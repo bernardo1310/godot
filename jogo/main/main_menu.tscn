@@ -1,0 +1,80 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://jogo/main/main_menu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://jogo/scenes/background/medieval_background.tscn" id="2"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="FundoMedieval" parent="." instance=ExtResource("2")]
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Painel" type="PanelContainer" parent="Centro"]
+layout_mode = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Centro/Painel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Titulo" type="Label" parent="Centro/Painel/Coluna"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Warrior Slasher"
+horizontal_alignment = 1
+
+[node name="Inicio" type="VBoxContainer" parent="Centro/Painel/Coluna"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Jogar" type="Button" parent="Centro/Painel/Coluna/Inicio"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Jogar"
+
+[node name="Fases" type="Button" parent="Centro/Painel/Coluna/Inicio"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Fases"
+
+[node name="Sair" type="Button" parent="Centro/Painel/Coluna/Inicio"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Sair"
+
+[node name="Fases" type="VBoxContainer" parent="Centro/Painel/Coluna"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Fase1" type="Button" parent="Centro/Painel/Coluna/Fases"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Fase 1"
+
+[node name="Fase2" type="Button" parent="Centro/Painel/Coluna/Fases"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Fase 2"
+
+[node name="Fase3" type="Button" parent="Centro/Painel/Coluna/Fases"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Fase 3"
+
+[node name="Voltar" type="Button" parent="Centro/Painel/Coluna/Fases"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Voltar"
