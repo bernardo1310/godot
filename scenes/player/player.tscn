@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://72ebfkvv86ly"]
+
+[ext_resource type="Script" path="res://scenes/player/golpe.gd" id="swing"]
+[ext_resource type="Script" uid="uid://dafshvdf8tg7y" path="res://scenes/player/player.gd" id="1_mwpth"]
+[ext_resource type="Texture2D" uid="uid://b8238c0t304fj" path="res://assets/characters/spritesheet_idle.png" id="3_ibvyw"]
+[ext_resource type="Texture2D" uid="uid://4ypqhgxgp64t" path="res://assets/characters/spritesheet_jump.png" id="4_idpto"]
+[ext_resource type="Texture2D" uid="uid://cb2ceoviwmpnv" path="res://assets/characters/spritesheet_run.png" id="5_nfddv"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/pulo.wav" id="audio_pulo"]
+[ext_resource type="AudioStream" path="res://assets/audio/moeda.wav" id="audio_moeda"]
+[ext_resource type="AudioStream" path="res://assets/audio/vitoria.wav" id="audio_vitoria"]
+[ext_resource type="AudioStream" path="res://assets/audio/derrota.wav" id="audio_derrota"]
+[ext_resource type="AudioStream" path="res://assets/audio/ataque.wav" id="audio_ataque"]
+[ext_resource type="AudioStream" path="res://assets/audio/dano.wav" id="audio_dano"]
+[ext_resource type="AudioStream" path="res://assets/audio/passo.wav" id="audio_passo"]
+[ext_resource type="AudioStream" path="res://assets/audio/pouso.wav" id="audio_pouso"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7g80"]
+size = Vector2(30, 64)
+
+[sub_resource type="AtlasTexture" id="idle0"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(0, 0, 377, 522)
+margin = Rect2(44, 18, 103, 18)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle1"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(377, 0, 377, 522)
+margin = Rect2(44, 18, 103, 18)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle2"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(754, 0, 377, 522)
+margin = Rect2(44, 18, 103, 18)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle3"]
+atlas = ExtResource("3_ibvyw")
+region = Rect2(377, 0, 377, 522)
+margin = Rect2(44, 18, 103, 18)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run0"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(14, 0, 420, 517)
+margin = Rect2(30, 23, 60, 23)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run1"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(512, 0, 420, 522)
+margin = Rect2(30, 18, 60, 18)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run2"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(1009, 0, 420, 521)
+margin = Rect2(30, 19, 60, 19)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run3"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(1493, 0, 420, 515)
+margin = Rect2(30, 25, 60, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run4"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(1513, 540, 407, 465)
+margin = Rect2(30, 75, 73, 75)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run5"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(537, 540, 420, 469)
+margin = Rect2(30, 71, 60, 71)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run6"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(1020, 540, 420, 469)
+margin = Rect2(30, 71, 60, 71)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="run7"]
+atlas = ExtResource("5_nfddv")
+region = Rect2(18, 540, 420, 468)
+margin = Rect2(30, 72, 60, 72)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="jump0"]
+atlas = ExtResource("4_idpto")
+region = Rect2(509, 0, 420, 502)
+margin = Rect2(30, 22, 60, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="jump1"]
+atlas = ExtResource("4_idpto")
+region = Rect2(1019, 0, 420, 498)
+margin = Rect2(30, 45, 60, 42)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="jump2"]
+atlas = ExtResource("4_idpto")
+region = Rect2(1505, 0, 415, 481)
+margin = Rect2(30, 75, 65, 59)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="jump3"]
+atlas = ExtResource("4_idpto")
+region = Rect2(552, 540, 408, 450)
+margin = Rect2(30, 82, 72, 90)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="jump4"]
+atlas = ExtResource("4_idpto")
+region = Rect2(67, 540, 413, 469)
+margin = Rect2(30, 67, 67, 71)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_07lrq"]
+animations = [
+{"frames": [{"duration": 1.0, "texture": SubResource("idle0")},
+{"duration": 1.0, "texture": SubResource("idle1")},
+{"duration": 1.0, "texture": SubResource("idle2")},
+{"duration": 1.0, "texture": SubResource("idle3")}],
+"loop": true, "name": &"idle", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("run0")},
+{"duration": 1.0, "texture": SubResource("run1")},
+{"duration": 1.0, "texture": SubResource("run2")},
+{"duration": 1.0, "texture": SubResource("run3")},
+{"duration": 1.0, "texture": SubResource("run4")},
+{"duration": 1.0, "texture": SubResource("run5")},
+{"duration": 1.0, "texture": SubResource("run6")},
+{"duration": 1.0, "texture": SubResource("run7")}],
+"loop": true, "name": &"run", "speed": 14.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("jump0")},
+{"duration": 1.0, "texture": SubResource("jump1")},
+{"duration": 1.0, "texture": SubResource("jump2")},
+{"duration": 1.0, "texture": SubResource("jump3")},
+{"duration": 1.0, "texture": SubResource("jump4")}],
+"loop": false, "name": &"jump", "speed": 8.0}
+]
+
+[node name="Personagem" type="CharacterBody2D" unique_id=1618624970]
+collision_mask = 4
+script = ExtResource("1_mwpth")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1739121126]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_f7g80")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1673497710]
+position = Vector2(0, -37.8)
+scale = Vector2(0.14, 0.14)
+sprite_frames = SubResource("SpriteFrames_07lrq")
+animation = &"idle"
+
+
+[node name="Impacto" type="CPUParticles2D" parent="."]
+position = Vector2(0, -32)
+emitting = false
+amount = 16
+lifetime = 0.23
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+direction = Vector2(0, -1)
+spread = 130.0
+gravity = Vector2(0, 660)
+initial_velocity_min = 95.0
+initial_velocity_max = 260.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.77, 0.42, 1)
+
+[node name="SomPulo" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_pulo")
+volume_db = -8.0
+max_distance = 2200.0
+
+[node name="SomMoeda" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_moeda")
+volume_db = -8.0
+max_distance = 2200.0
+max_polyphony = 4
+
+[node name="SomVitoria" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_vitoria")
+volume_db = -8.0
+max_distance = 2200.0
+
+[node name="SomDerrota" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_derrota")
+volume_db = -8.0
+max_distance = 2200.0
+
+[node name="SomAtaque" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_ataque")
+volume_db = -9.0
+max_distance = 2200.0
+
+[node name="SomDano" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_dano")
+volume_db = -8.0
+max_distance = 2200.0
+
+[node name="SomPasso" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_passo")
+volume_db = -16.0
+max_distance = 2200.0
+
+[node name="SomPouso" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("audio_pouso")
+volume_db = -12.0
+max_distance = 2200.0
+
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(120, -120)
+zoom = Vector2(1.25, 1.25)
+limit_left = 0
+limit_top = 0
+limit_right = 1760
+limit_bottom = 760
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="Golpe" type="Node2D" parent="."]
+visible = false
+script = ExtResource("swing")
