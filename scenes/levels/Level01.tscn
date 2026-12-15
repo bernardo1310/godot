@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://d1ia6w0soiyq1"]
+
+[ext_resource type="Script" uid="uid://duo4lmbyvse1m" path="res://scenes/levels/fase.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://72ebfkvv86ly" path="res://scenes/player/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/moeda.tscn" id="3"]
+[ext_resource type="Script" uid="uid://bfkdnqjcvrirg" path="res://scenes/levels/queda.gd" id="4"]
+[ext_resource type="Script" uid="uid://ia3m5eqsgmbs" path="res://scenes/ui/hud.gd" id="5"]
+
+
+[ext_resource type="PackedScene" path="res://scenes/background/medieval_background.tscn" id="7_background"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/inimigo.tscn" id="8_enemy"]
+
+[ext_resource type="TileSet" path="res://scenes/levels/ground.tres" id="tiles"]
+[ext_resource type="Shader" path="res://scenes/levels/terra.gdshader" id="soil"]
+
+[sub_resource type="ShaderMaterial" id="soil0"]
+shader = ExtResource("soil")
+shader_parameter/columns = 12.0
+
+[sub_resource type="ShaderMaterial" id="soil1"]
+shader = ExtResource("soil")
+shader_parameter/columns = 8.0
+
+[sub_resource type="ShaderMaterial" id="soil2"]
+shader = ExtResource("soil")
+shader_parameter/columns = 8.0
+
+[sub_resource type="ShaderMaterial" id="soil3"]
+shader = ExtResource("soil")
+shader_parameter/columns = 12.0
+
+[sub_resource type="RectangleShape2D" id="Ground0"]
+size = Vector2(440, 180)
+
+[sub_resource type="RectangleShape2D" id="Ground1"]
+size = Vector2(300, 180)
+
+[sub_resource type="RectangleShape2D" id="Ground2"]
+size = Vector2(300, 180)
+
+[sub_resource type="RectangleShape2D" id="Ground3"]
+size = Vector2(420, 180)
+
+[sub_resource type="RectangleShape2D" id="ExitShape"]
+size = Vector2(56, 120)
+
+[sub_resource type="RectangleShape2D" id="FallShape"]
+size = Vector2(2760, 100)
+
+[node name="Level01" type="Node2D" unique_id=411026132]
+script = ExtResource("1")
+proxima_fase = "res://scenes/levels/Level02.tscn"
+
+[node name="Personagem" parent="." unique_id=1667169123 instance=ExtResource("2")]
+position = Vector2(100, 510)
+
+camera_right = 1760
+
+[node name="Terreno" type="Node2D" parent="." unique_id=874810955]
+
+[node name="Plataforma0" type="StaticBody2D" parent="Terreno" unique_id=1014467182]
+collision_layer = 4
+position = Vector2(0, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/Plataforma0" unique_id=815682421]
+position = Vector2(220, 90)
+shape = SubResource("Ground0")
+
+[node name="Ground" type="TileMapLayer" parent="Terreno/Plataforma0"]
+z_index = -1
+texture_filter = 1
+material = SubResource("soil0")
+scale = Vector2(2.037037, 2.0)
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAAAAAMAAAAEAAAAAAAAAAQAAAAEAAAAAAABAAAAAAACAAAAAAABAAEAAAAEAAAAAAABAAIAAAAEAAAAAAABAAMAAAAEAAAAAAABAAQAAAAEAAAAAAACAAAAAAACAAAAAAACAAEAAAAEAAAAAAACAAIAAAAEAAAAAAACAAMAAAAEAAAAAAACAAQAAAAEAAAAAAADAAAAAAACAAAAAAADAAEAAAAEAAAAAAADAAIAAAAEAAAAAAADAAMAAAAEAAAAAAADAAQAAAAEAAAAAAAEAAAAAAACAAAAAAAEAAEAAAAEAAAAAAAEAAIAAAAEAAAAAAAEAAMAAAAEAAAAAAAEAAQAAAAEAAAAAAAFAAAAAAACAAAAAAAFAAEAAAAEAAAAAAAFAAIAAAAEAAAAAAAFAAMAAAAEAAAAAAAFAAQAAAAEAAAAAAAGAAAAAAACAAAAAAAGAAEAAAAEAAAAAAAGAAIAAAAEAAAAAAAGAAMAAAAEAAAAAAAGAAQAAAAEAAAAAAAHAAAAAAACAAAAAAAHAAEAAAAEAAAAAAAHAAIAAAAEAAAAAAAHAAMAAAAEAAAAAAAHAAQAAAAEAAAAAAAIAAAAAAACAAAAAAAIAAEAAAAEAAAAAAAIAAIAAAAEAAAAAAAIAAMAAAAEAAAAAAAIAAQAAAAEAAAAAAAJAAAAAAACAAAAAAAJAAEAAAAEAAAAAAAJAAIAAAAEAAAAAAAJAAMAAAAEAAAAAAAJAAQAAAAEAAAAAAAKAAAAAAACAAAAAAAKAAEAAAAEAAAAAAAKAAIAAAAEAAAAAAAKAAMAAAAEAAAAAAAKAAQAAAAEAAAAAAALAAAAAAADAAAAAAALAAEAAAAEAAAAAAALAAIAAAAEAAAAAAALAAMAAAAEAAAAAAALAAQAAAAEAAAAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false
+
+
+[node name="Plataforma1" type="StaticBody2D" parent="Terreno" unique_id=1286195546]
+collision_layer = 4
+position = Vector2(540, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/Plataforma1" unique_id=1583304170]
+position = Vector2(150, 90)
+shape = SubResource("Ground1")
+
+[node name="Ground" type="TileMapLayer" parent="Terreno/Plataforma1"]
+z_index = -1
+texture_filter = 1
+material = SubResource("soil1")
+scale = Vector2(2.083333, 2.0)
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAAAAAMAAAAEAAAAAAAAAAQAAAAEAAAAAAABAAAAAAACAAAAAAABAAEAAAAEAAAAAAABAAIAAAAEAAAAAAABAAMAAAAEAAAAAAABAAQAAAAEAAAAAAACAAAAAAACAAAAAAACAAEAAAAEAAAAAAACAAIAAAAEAAAAAAACAAMAAAAEAAAAAAACAAQAAAAEAAAAAAADAAAAAAACAAAAAAADAAEAAAAEAAAAAAADAAIAAAAEAAAAAAADAAMAAAAEAAAAAAADAAQAAAAEAAAAAAAEAAAAAAACAAAAAAAEAAEAAAAEAAAAAAAEAAIAAAAEAAAAAAAEAAMAAAAEAAAAAAAEAAQAAAAEAAAAAAAFAAAAAAACAAAAAAAFAAEAAAAEAAAAAAAFAAIAAAAEAAAAAAAFAAMAAAAEAAAAAAAFAAQAAAAEAAAAAAAGAAAAAAACAAAAAAAGAAEAAAAEAAAAAAAGAAIAAAAEAAAAAAAGAAMAAAAEAAAAAAAGAAQAAAAEAAAAAAAHAAAAAAADAAAAAAAHAAEAAAAEAAAAAAAHAAIAAAAEAAAAAAAHAAMAAAAEAAAAAAAHAAQAAAAEAAAAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false
+
+
+[node name="Plataforma2" type="StaticBody2D" parent="Terreno" unique_id=1877304869]
+collision_layer = 4
+position = Vector2(940, 480)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/Plataforma2" unique_id=1792896631]
+position = Vector2(150, 90)
+shape = SubResource("Ground2")
+
+[node name="Ground" type="TileMapLayer" parent="Terreno/Plataforma2"]
+z_index = -1
+texture_filter = 1
+material = SubResource("soil2")
+scale = Vector2(2.083333, 2.0)
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAAAAAMAAAAEAAAAAAAAAAQAAAAEAAAAAAABAAAAAAACAAAAAAABAAEAAAAEAAAAAAABAAIAAAAEAAAAAAABAAMAAAAEAAAAAAABAAQAAAAEAAAAAAACAAAAAAACAAAAAAACAAEAAAAEAAAAAAACAAIAAAAEAAAAAAACAAMAAAAEAAAAAAACAAQAAAAEAAAAAAADAAAAAAACAAAAAAADAAEAAAAEAAAAAAADAAIAAAAEAAAAAAADAAMAAAAEAAAAAAADAAQAAAAEAAAAAAAEAAAAAAACAAAAAAAEAAEAAAAEAAAAAAAEAAIAAAAEAAAAAAAEAAMAAAAEAAAAAAAEAAQAAAAEAAAAAAAFAAAAAAACAAAAAAAFAAEAAAAEAAAAAAAFAAIAAAAEAAAAAAAFAAMAAAAEAAAAAAAFAAQAAAAEAAAAAAAGAAAAAAACAAAAAAAGAAEAAAAEAAAAAAAGAAIAAAAEAAAAAAAGAAMAAAAEAAAAAAAGAAQAAAAEAAAAAAAHAAAAAAADAAAAAAAHAAEAAAAEAAAAAAAHAAIAAAAEAAAAAAAHAAMAAAAEAAAAAAAHAAQAAAAEAAAAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false
+
+
+[node name="Plataforma3" type="StaticBody2D" parent="Terreno" unique_id=1081151769]
+collision_layer = 4
+position = Vector2(1340, 520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/Plataforma3" unique_id=1487300274]
+position = Vector2(210, 90)
+shape = SubResource("Ground3")
+
+[node name="Ground" type="TileMapLayer" parent="Terreno/Plataforma3"]
+z_index = -1
+texture_filter = 1
+material = SubResource("soil3")
+scale = Vector2(1.944444, 2.0)
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAAAAAMAAAAEAAAAAAAAAAQAAAAEAAAAAAABAAAAAAACAAAAAAABAAEAAAAEAAAAAAABAAIAAAAEAAAAAAABAAMAAAAEAAAAAAABAAQAAAAEAAAAAAACAAAAAAACAAAAAAACAAEAAAAEAAAAAAACAAIAAAAEAAAAAAACAAMAAAAEAAAAAAACAAQAAAAEAAAAAAADAAAAAAACAAAAAAADAAEAAAAEAAAAAAADAAIAAAAEAAAAAAADAAMAAAAEAAAAAAADAAQAAAAEAAAAAAAEAAAAAAACAAAAAAAEAAEAAAAEAAAAAAAEAAIAAAAEAAAAAAAEAAMAAAAEAAAAAAAEAAQAAAAEAAAAAAAFAAAAAAACAAAAAAAFAAEAAAAEAAAAAAAFAAIAAAAEAAAAAAAFAAMAAAAEAAAAAAAFAAQAAAAEAAAAAAAGAAAAAAACAAAAAAAGAAEAAAAEAAAAAAAGAAIAAAAEAAAAAAAGAAMAAAAEAAAAAAAGAAQAAAAEAAAAAAAHAAAAAAACAAAAAAAHAAEAAAAEAAAAAAAHAAIAAAAEAAAAAAAHAAMAAAAEAAAAAAAHAAQAAAAEAAAAAAAIAAAAAAACAAAAAAAIAAEAAAAEAAAAAAAIAAIAAAAEAAAAAAAIAAMAAAAEAAAAAAAIAAQAAAAEAAAAAAAJAAAAAAACAAAAAAAJAAEAAAAEAAAAAAAJAAIAAAAEAAAAAAAJAAMAAAAEAAAAAAAJAAQAAAAEAAAAAAAKAAAAAAACAAAAAAAKAAEAAAAEAAAAAAAKAAIAAAAEAAAAAAAKAAMAAAAEAAAAAAAKAAQAAAAEAAAAAAALAAAAAAADAAAAAAALAAEAAAAEAAAAAAALAAIAAAAEAAAAAAALAAMAAAAEAAAAAAALAAQAAAAEAAAAAAA=")
+tile_set = ExtResource("tiles")
+collision_enabled = false
+
+
+[node name="Moedas" type="Node2D" parent="." unique_id=1518633029]
+
+[node name="Moeda0_0" parent="Moedas" unique_id=337867824 instance=ExtResource("3")]
+position = Vector2(154, 475)
+
+[node name="Moeda0_1" parent="Moedas" unique_id=401073608 instance=ExtResource("3")]
+position = Vector2(308, 475)
+
+[node name="Moeda1_0" parent="Moedas" unique_id=151836540 instance=ExtResource("3")]
+position = Vector2(645, 475)
+
+[node name="Moeda1_1" parent="Moedas" unique_id=513132716 instance=ExtResource("3")]
+position = Vector2(750, 475)
+
+[node name="Moeda2_0" parent="Moedas" unique_id=1171290001 instance=ExtResource("3")]
+position = Vector2(1045, 435)
+
+[node name="Moeda2_1" parent="Moedas" unique_id=16741105 instance=ExtResource("3")]
+position = Vector2(1150, 435)
+
+[node name="Moeda3_0" parent="Moedas" unique_id=1771301817 instance=ExtResource("3")]
+position = Vector2(1487, 475)
+
+[node name="Moeda3_1" parent="Moedas" unique_id=579000481 instance=ExtResource("3")]
+position = Vector2(1634, 475)
+
+[node name="Saida" type="Area2D" parent="." unique_id=124825049]
+position = Vector2(1695, 460)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Saida" unique_id=459031604]
+shape = SubResource("ExitShape")
+
+[node name="Mastro" type="Polygon2D" parent="Saida" unique_id=1622656380]
+color = Color(0.9, 0.9, 0.95, 1)
+polygon = PackedVector2Array(-3, -60, 3, -60, 3, 60, -3, 60)
+
+[node name="Visual" type="Polygon2D" parent="Saida" unique_id=1557813818]
+modulate = Color(1, 0.35, 0.25, 1)
+polygon = PackedVector2Array(3, -60, 50, -42, 3, -22)
+
+[node name="Queda" type="Area2D" parent="." unique_id=1366850732]
+position = Vector2(880, 700)
+collision_layer = 0
+script = ExtResource("4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Queda" unique_id=884784479]
+shape = SubResource("FallShape")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=496689272]
+script = ExtResource("5")
+
+[node name="FundoMedieval" parent="." instance=ExtResource("7_background")]
+
+[node name="Inimigos" type="Node2D" parent="."]
+
+[node name="Inimigo0" parent="Inimigos" instance=ExtResource("8_enemy")]
+position = Vector2(365, 518)
+tipo = 0
+max_health = 60
+damage = 12
+patrol_left = 190.0
+patrol_right = 410.0
+
+[node name="Inimigo1" parent="Inimigos" instance=ExtResource("8_enemy")]
+position = Vector2(765, 518)
+tipo = 1
+max_health = 60
+damage = 12
+patrol_left = 570.0
+patrol_right = 810.0
+
+[node name="Inimigo2" parent="Inimigos" instance=ExtResource("8_enemy")]
+position = Vector2(1165, 478)
+tipo = 0
+max_health = 60
+damage = 12
+patrol_left = 970.0
+patrol_right = 1210.0
+
+[node name="Inimigo3" parent="Inimigos" instance=ExtResource("8_enemy")]
+position = Vector2(1685, 518)
+tipo = 1
+max_health = 60
+damage = 12
+patrol_left = 1370.0
+patrol_right = 1730.0
+
+[connection signal="died" from="Personagem" to="." method="_on_death"]
+[connection signal="health_changed" from="Personagem" to="HUD" method="update_health"]
+[connection signal="body_entered" from="Saida" to="." method="_on_exit"]

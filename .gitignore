@@ -1,6 +1,6 @@
-# Godot 4+ specific ignores
 .godot/
 /android/
-
-# Local project backups
 /backup_*/
+GDD.*
+README.md
+PASSO_A_PASSO.md
