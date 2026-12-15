@@ -1,20 +1,122 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://crwha3nxckdu3"]
 
-[ext_resource type="Script" path="res://scenes/background/noite.gd" id="1"]
-[ext_resource type="Shader" path="res://scenes/background/ceu.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://1jo00ypaohy2" path="res://assets/background/camadas/03_castelo_fase_1.png" id="castle"]
+[ext_resource type="Texture2D" uid="uid://50jycikenalf" path="res://assets/background/morcego.png" id="morcego"]
+[ext_resource type="Texture2D" uid="uid://cxjtx6f2cxeiu" path="res://assets/background/camadas/02_montanhas.png" id="peaks"]
+[ext_resource type="Texture2D" uid="uid://c7k8vs4l5q6v7" path="res://assets/background/camadas/01_fundo.png" id="sky"]
 
-[sub_resource type="ShaderMaterial" id="Sky"]
-shader = ExtResource("2")
+[sub_resource type="AtlasTexture" id="asa0"]
+atlas = ExtResource("morcego")
+region = Rect2(0, 0, 100, 50)
 
-[node name="FundoMedieval" type="Node2D"]
+[sub_resource type="AtlasTexture" id="asa1"]
+atlas = ExtResource("morcego")
+region = Rect2(100, 0, 100, 50)
+
+[sub_resource type="AtlasTexture" id="asa2"]
+atlas = ExtResource("morcego")
+region = Rect2(200, 0, 100, 50)
+
+[sub_resource type="AtlasTexture" id="asa3"]
+atlas = ExtResource("morcego")
+region = Rect2(300, 0, 100, 50)
+
+[sub_resource type="AtlasTexture" id="asa4"]
+atlas = ExtResource("morcego")
+region = Rect2(400, 0, 100, 50)
+
+[sub_resource type="AtlasTexture" id="asa5"]
+atlas = ExtResource("morcego")
+region = Rect2(500, 0, 100, 50)
+
+[sub_resource type="AtlasTexture" id="asa6"]
+atlas = ExtResource("morcego")
+region = Rect2(600, 0, 100, 50)
+
+[sub_resource type="AtlasTexture" id="asa7"]
+atlas = ExtResource("morcego")
+region = Rect2(700, 0, 100, 50)
+
+[sub_resource type="SpriteFrames" id="asas"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("asa0")
+}, {
+"duration": 1.0,
+"texture": SubResource("asa1")
+}, {
+"duration": 1.0,
+"texture": SubResource("asa2")
+}, {
+"duration": 1.0,
+"texture": SubResource("asa3")
+}, {
+"duration": 1.0,
+"texture": SubResource("asa4")
+}, {
+"duration": 1.0,
+"texture": SubResource("asa5")
+}, {
+"duration": 1.0,
+"texture": SubResource("asa6")
+}, {
+"duration": 1.0,
+"texture": SubResource("asa7")
+}],
+"loop": 1,
+"name": &"voar",
+"speed": 7.0
+}]
+
+[node name="FundoMedieval" type="Node2D" unique_id=696631387]
 z_index = -20
-script = ExtResource("1")
+texture_filter = 1
 
-[node name="Ceu" type="CanvasLayer" parent="."]
-layer = -100
+[node name="Fundo" type="Parallax2D" parent="." unique_id=2120656242]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(128, 72)
 
-[node name="Imagem" type="ColorRect" parent="Ceu"]
-material = SubResource("Sky")
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
+[node name="CeuELua" type="Sprite2D" parent="Fundo" unique_id=1732096391]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("sky")
+centered = false
+
+[node name="Montanhas" type="Parallax2D" parent="." unique_id=46377207]
+scroll_scale = Vector2(0.13, 0.17)
+scroll_offset = Vector2(111, 60)
+
+[node name="PicosENuvens" type="Sprite2D" parent="Montanhas" unique_id=766062943]
+position = Vector2(-19, -4)
+texture = ExtResource("peaks")
+centered = false
+
+[node name="Castelo" type="Sprite2D" parent="." unique_id=2067361516]
+texture = ExtResource("castle")
+centered = false
+
+[node name="Voo0" type="Parallax2D" parent="." unique_id=2021346992]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(128, 72)
+repeat_size = Vector2(1140, 0)
+autoscroll = Vector2(-22, 0)
+
+[node name="Morcego" type="AnimatedSprite2D" parent="Voo0" unique_id=274241059]
+position = Vector2(410, 116)
+sprite_frames = SubResource("asas")
+animation = &"voar"
+autoplay = "voar"
+
+[node name="Voo1" type="Parallax2D" parent="." unique_id=1238528384]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(128, 72)
+repeat_size = Vector2(1140, 0)
+autoscroll = Vector2(-29, 0)
+
+[node name="Morcego" type="AnimatedSprite2D" parent="Voo1" unique_id=654155390]
+position = Vector2(865, 153)
+scale = Vector2(0.76, 0.76)
+sprite_frames = SubResource("asas")
+animation = &"voar"
+autoplay = "voar"
+speed_scale = 1.2

@@ -158,6 +158,23 @@ sprite_frames = SubResource("SpriteFrames_07lrq")
 animation = &"idle"
 
 
+[node name="Impacto" type="CPUParticles2D" parent="."]
+position = Vector2(0, -32)
+emitting = false
+amount = 16
+lifetime = 0.23
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+direction = Vector2(0, -1)
+spread = 130.0
+gravity = Vector2(0, 660)
+initial_velocity_min = 95.0
+initial_velocity_max = 260.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.77, 0.42, 1)
+
 [node name="SomPulo" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("audio_pulo")
 volume_db = -8.0

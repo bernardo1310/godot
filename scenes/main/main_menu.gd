@@ -5,6 +5,7 @@ const LEVELS: Array[String] = [
 	"res://scenes/levels/Level01.tscn",
 	"res://scenes/levels/Level02.tscn",
 	"res://scenes/levels/Level03.tscn",
+	"res://scenes/levels/Level04.tscn",
 ]
 @onready var home: VBoxContainer = $Centro/Painel/Coluna/Inicio
 @onready var levels: VBoxContainer = $Centro/Painel/Coluna/Fases
@@ -36,3 +37,4 @@ func _start_level(index: int) -> void:
 func _quit() -> void:
 	await get_tree().create_timer(0.10).timeout
 	get_tree().quit()
+

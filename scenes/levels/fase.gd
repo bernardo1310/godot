@@ -55,7 +55,7 @@ func _on_exit(body: Node2D) -> void:
 	encerrada = true
 	player.finish()
 	if proxima_fase.is_empty():
-		hud.show_result("Vitória!", "Você venceu as três fases de Warrior Slasher!", "Jogar novamente")
+		hud.show_result("Vitória!", "Você concluiu a campanha!", "Jogar novamente")
 	else:
 		hud.show_result("Fase concluída!", "Inimigos derrotados e moedas coletadas.", "Próxima fase")
 
@@ -72,4 +72,5 @@ func _on_action() -> void:
 		get_tree().change_scene_to_file("res://scenes/levels/Level01.tscn")
 	else:
 		get_tree().change_scene_to_file(proxima_fase)
+
 

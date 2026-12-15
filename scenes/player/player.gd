@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 signal died
 signal health_changed(value: int, maximum: int)
+signal launch_landed
 
 @export var camera_right := 1760
 @export var speed: float = 300.0
@@ -26,6 +27,8 @@ var slash_timer: float = 0.0
 var protection: float = 0.0
 var hurt_timer: float = 0.0
 var knockback: float = 0.0
+var launched := false
+const LAUNCH_DRAG := 780.0
 const SWING_TIME := 0.34
 const ACTIVE_START := 0.10
 const ACTIVE_END := 0.22
@@ -44,13 +47,16 @@ func play_coin_sound() -> void:
 	$SomMoeda.play()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("atacar") and controls_enabled and not is_dead and attack_timer == 0.0 and hurt_timer == 0.0:
+	if event.is_action_pressed("atacar") and _can_attack():
 		facing = -1.0 if get_global_mouse_position().x < global_position.x else 1.0
 		attack()
 		get_viewport().set_input_as_handled()
 
+func _can_attack() -> bool:
+	return controls_enabled and not is_dead and not launched and not get_tree().paused and attack_timer == 0.0 and hurt_timer == 0.0
+
 func attack() -> void:
-	if is_dead or not controls_enabled or get_tree().paused or attack_timer > 0.0 or hurt_timer > 0.0:
+	if not _can_attack():
 		return
 	attack_timer = attack_interval
 	slash_timer = SWING_TIME
@@ -75,21 +81,65 @@ func _hit_active() -> void:
 			struck[enemy] = true
 			enemy.take_damage(attack_damage, global_position.x)
 
-func take_damage(amount: int, source_x: float) -> void:
-	if is_dead or not controls_enabled or get_tree().paused or protection > 0.0 or amount <= 0:
+func take_damage(amount: int, source_x: float, impulse := Vector2.ZERO) -> void:
+	if is_dead or launched or not controls_enabled or get_tree().paused or protection > 0.0 or amount <= 0:
 		return
 	health = maxi(0, health - amount)
 	health_changed.emit(health, max_health)
+	if impulse != Vector2.ZERO:
+		_start_launch(impulse)
 	if health == 0:
 		die()
 		return
 	slash_timer = 0.0
 	protection = 0.70
-	hurt_timer = 0.16
-	knockback = 180.0 if global_position.x >= source_x else -180.0
+	if not launched:
+		hurt_timer = 0.16
+		knockback = 180.0 if global_position.x >= source_x else -180.0
 	$SomDano.play()
 
+func _start_launch(impulse: Vector2) -> void:
+	launched = true
+	velocity = impulse
+	floor_grace = 0.0
+	jump_buffer = 0.0
+	slash_timer = 0.0
+	_end_swing()
+	facing = -signf(impulse.x)
+	animated_sprite.flip_h = facing < 0
+	animated_sprite.modulate = Color(2.5, 1.8, 1.4)
+	animated_sprite.rotation = -facing * 0.35
+	_set_pose("jump", 1)
+	$Impacto.restart()
+
+func _move_launch(delta: float) -> void:
+	velocity += get_gravity() * delta
+	velocity.x = move_toward(velocity.x, 0.0, LAUNCH_DRAG * delta)
+	var speed_before := absf(velocity.x)
+	move_and_slide()
+	if is_on_wall():
+		velocity.x = get_wall_normal().x * minf(240.0, speed_before * 0.35)
+	if not is_on_floor():
+		animated_sprite.modulate = Color(2.5, 1.8, 1.4) if protection > 0.63 else Color(1.45, 0.84, 0.75)
+		# Inclina o corpo no impacto e o endireita na descida.
+		var angle := 1.15 if velocity.y < 0 or is_dead else 0.0
+		animated_sprite.rotation = move_toward(animated_sprite.rotation, -facing * angle, 5.5 * delta)
+		_set_pose("jump", 1 if velocity.y < -100 else (2 if velocity.y < 90 else 3))
+		return
+	launched = false
+	velocity = Vector2.ZERO
+	$SomPouso.play()
+	if not is_dead:
+		animated_sprite.rotation = 0.0
+		_set_pose("jump", 4)
+		protection = maxf(protection, 0.18)
+	launch_landed.emit()
+
 func _physics_process(delta: float) -> void:
+	if launched:
+		_update_timers(delta)
+		_move_launch(delta)
+		return
 	if not controls_enabled or is_dead:
 		return
 	_update_timers(delta)
@@ -192,6 +242,15 @@ func die() -> void:
 		health_changed.emit(health, max_health)
 	$SomDerrota.play()
 	controls_enabled = false
+	if launched:
+		await launch_landed
+		var fade := create_tween().set_parallel()
+		fade.tween_property(animated_sprite, "rotation", -facing * PI / 2, 0.14)
+		fade.tween_property(animated_sprite, "position:y", -20.0, 0.14)
+		fade.tween_property(animated_sprite, "modulate:a", 0.0, 0.30)
+		await fade.finished
+		died.emit()
+		return
 	velocity = Vector2.ZERO
 	$CollisionShape2D.set_deferred("disabled", true)
 	var camera := get_node_or_null("Camera2D") as Camera2D

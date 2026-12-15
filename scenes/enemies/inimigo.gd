@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	if remaining == 0:
 		match state:
 			State.WINDUP: _enter(State.STRIKE, 0.31 if rogue else 0.16)
-			State.STRIKE: _enter(State.RECOVER, 0.48 if rogue else 0.84)
+			State.STRIKE: _enter(State.RECOVER, 0.42 if rogue else 0.71)
 			State.RECOVER, State.HURT: _enter(State.PATROL)
 	var gap: Vector2 = target.global_position - global_position
 	match state:
@@ -52,18 +52,18 @@ func _physics_process(delta: float) -> void:
 				state = State.CHASE
 				facing = -1 if gap.x < 0 else 1
 				if absf(gap.x) <= (135 if rogue else 58) and is_on_floor():
-					_enter(State.WINDUP, 0.44 if rogue else 0.55)
+					_enter(State.WINDUP, 0.38 if rogue else 0.48)
 			else:
 				state = State.PATROL
 				if position.x <= patrol_left:
 					facing = 1
 				elif position.x >= patrol_right:
 					facing = -1
-			velocity.x = facing * (92 if rogue else 52) * (1.55 if near else 1.0)
+			velocity.x = facing * (107 if rogue else 62) * (1.55 if near else 1.0)
 			if state == State.WINDUP:
 				velocity.x = 0
 		State.STRIKE:
-			velocity.x = facing * (485 if rogue else 62)
+			velocity.x = facing * (527 if rogue else 73)
 		State.RECOVER:
 			velocity.x = move_toward(velocity.x, 0, 3100 * delta) if rogue else 0.0
 	if not is_on_floor():
@@ -130,4 +130,3 @@ func _draw() -> void:
 			draw_line(Vector2(-65,3), Vector2(34,1), accent, 2)
 		else:
 			draw_arc(Vector2.ZERO, 52, -1.1, 0.72, 18, accent, 4, true)
-

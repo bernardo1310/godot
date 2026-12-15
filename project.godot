@@ -23,7 +23,6 @@ SonsUI="*res://scripts/sons_ui.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
 
 [environment]
 
@@ -193,4 +192,3 @@ atacar={
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
-

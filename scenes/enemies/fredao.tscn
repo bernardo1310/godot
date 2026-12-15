@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/fredao.gd" id="logic"]
+[ext_resource type="Texture2D" path="res://assets/characters/fredao.png" id="art"]
+[ext_resource type="AudioStream" path="res://assets/audio/ataque_inimigo.wav" id="hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/dano.wav" id="hurt"]
+[ext_resource type="AudioStream" path="res://assets/audio/morte_inimigo.wav" id="death"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(108, 186)
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("art")
+region = Rect2(0, 0, 362, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("art")
+region = Rect2(362, 0, 362, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("art")
+region = Rect2(724, 0, 362, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("art")
+region = Rect2(1086, 0, 362, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("art")
+region = Rect2(0, 362, 362, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("art")
+region = Rect2(362, 362, 362, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("art")
+region = Rect2(724, 362, 362, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("art")
+region = Rect2(1086, 362, 362, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("art")
+region = Rect2(0, 724, 362, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f9"]
+atlas = ExtResource("art")
+region = Rect2(362, 724, 362, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f10"]
+atlas = ExtResource("art")
+region = Rect2(724, 724, 362, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f11"]
+atlas = ExtResource("art")
+region = Rect2(1086, 724, 362, 362)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("f0")}, {"duration": 1.0, "texture": SubResource("f1")}], "loop": true, "name": &"idle", "speed": 3.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f2")}, {"duration": 1.0, "texture": SubResource("f3")}, {"duration": 1.0, "texture": SubResource("f4")}, {"duration": 1.0, "texture": SubResource("f5")}], "loop": true, "name": &"andar", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f5")}, {"duration": 1.0, "texture": SubResource("f6")}], "loop": false, "name": &"erguer", "speed": 5.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f7")}], "loop": false, "name": &"impacto", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f8")}], "loop": false, "name": &"preparar", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f2")}, {"duration": 1.0, "texture": SubResource("f3")}, {"duration": 1.0, "texture": SubResource("f4")}, {"duration": 1.0, "texture": SubResource("f5")}], "loop": true, "name": &"correr", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f8")}, {"duration": 1.0, "texture": SubResource("f5")}], "loop": false, "name": &"recuperar", "speed": 3.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f9")}, {"duration": 1.0, "texture": SubResource("f6")}], "loop": false, "name": &"furia", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f9")}, {"duration": 1.0, "texture": SubResource("f10")}, {"duration": 1.0, "texture": SubResource("f11")}], "loop": false, "name": &"derrota", "speed": 3.0}]
+
+[node name="Fredao" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("logic")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -93)
+shape = SubResource("body")
+
+[node name="Perigo" type="ColorRect" parent="."]
+visible = false
+offset_top = -5.0
+offset_right = 160.0
+mouse_filter = 2
+color = Color(1, 0.22, 0.1, 0.85)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -107)
+scale = Vector2(0.63, 0.63)
+sprite_frames = SubResource("frames")
+animation = &"idle"
+flip_h = true
+
+[node name="Aviso" type="Label" parent="."]
+visible = false
+offset_left = -140.0
+offset_top = -260.0
+offset_right = 140.0
+offset_bottom = -221.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 19
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0.08, 0.02, 0.06, 1)
+theme_override_colors/font_color = Color(1, 0.78, 0.39, 1)
+
+[node name="Impacto" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("hit")
+volume_db = -7.0
+pitch_scale = 0.58
+
+[node name="Tremor" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 52
+lifetime = 0.38
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(204, 1)
+direction = Vector2(0, -1)
+spread = 28.0
+gravity = Vector2(0, 940)
+initial_velocity_min = 90.0
+initial_velocity_max = 205.0
+scale_amount_min = 2.0
+scale_amount_max = 6.0
+color = Color(1, 0.65, 0.31, 0.95)
+
+[node name="Dano" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("hurt")
+volume_db = -7.0
+pitch_scale = 0.8
+
+[node name="Morte" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("death")
+volume_db = -7.0
+pitch_scale = 0.64
